@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHG Marketplace — Website Proposal | MarcGlocal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #1a6b4a;
+  --green-light: #e8f5ee;
+  --green-mid: #2d9e6b;
+  --amber: #b85c00;
+  --amber-light: #fff3e0;
+  --blue: #1a4f8a;
+  --blue-light: #e8f0fb;
+  --purple: #4a2d8a;
+  --purple-light: #f0ecfb;
+  --ink: #111;
+  --ink-2: #444;
+  --ink-3: #777;
+  --border: #e2e0d8;
+  --bg: #faf9f6;
+  --white: #ffffff;
+  --card-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.05);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 15px;
+  overflow-x: hidden;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.7s cubic-bezier(.22,.68,0,1.2), transform 0.7s cubic-bezier(.22,.68,0,1.2);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left  { opacity: 0; transform: translateX(-40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(40px);  transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+.delay-5 { transition-delay: 0.5s; }
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 2rem;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+nav.scrolled {
+  background: rgba(250,249,246,0.96);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 var(--border);
+}
+.nav-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+nav.scrolled .nav-logo { color: var(--ink); }
+.nav-links { display: flex; gap: 1.75rem; list-style: none; }
+.nav-links a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+nav.scrolled .nav-links a { color: var(--ink-3); }
+.nav-links a:hover { color: #fff; }
+nav.scrolled .nav-links a:hover { color: var(--ink); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: #0b1a13;
+  text-align: center;
+  color: #fff;
+  padding: 6rem 2rem 4rem;
+}
+
+/* animated gradient orbs */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite;
+}
+.hero-orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(45,158,107,0.35) 0%, transparent 70%);
+  top: -100px; left: -100px;
+  animation-delay: 0s;
+}
+.hero-orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(26,79,138,0.3) 0%, transparent 70%);
+  bottom: -80px; right: -80px;
+  animation-delay: -3s;
+}
+.hero-orb-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(74,45,138,0.25) 0%, transparent 70%);
+  top: 40%; left: 50%;
+  animation-delay: -5s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.97); }
+}
+
+/* grid texture */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.hero-badge {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 99px;
+  padding: 6px 20px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 2rem;
+  background: rgba(255,255,255,0.04);
+  animation: fadeDown 0.8s ease both;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  line-height: 1.12;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+  animation: fadeUp 0.9s 0.15s ease both;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: #7de8b0;
+}
+.hero p {
+  font-size: 17px;
+  color: rgba(255,255,255,0.55);
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+  animation: fadeUp 0.9s 0.3s ease both;
+}
+.hero-meta {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  animation: fadeUp 0.9s 0.45s ease both;
+}
+.hero-tag {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 99px;
+  padding: 5px 16px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.3);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: fadeUp 1s 0.8s ease both;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── PARALLAX SECTION DIVIDERS ── */
+.parallax-banner {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.parallax-bg {
+  position: absolute;
+  inset: -60px;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+.parallax-banner .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,24,18,0.72);
+}
+.parallax-banner .banner-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+}
+.parallax-banner .banner-text .eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #7de8b0;
+  margin-bottom: 0.5rem;
+}
+.parallax-banner .banner-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 600;
+}
+
+/* ── LAYOUT ── */
+.container { max-width: 1040px; margin: 0 auto; padding: 0 2rem; }
+section { padding: 5rem 0; border-bottom: 1px solid var(--border); }
+section:last-of-type { border-bottom: none; }
+
+.section-eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--green-mid);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+.section-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  line-height: 1.2;
+}
+.section-sub {
+  color: var(--ink-3);
+  font-size: 14.5px;
+  max-width: 580px;
+  margin-bottom: 3rem;
+  line-height: 1.7;
+}
+
+/* ── FLOW ── */
+.flow {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2.5rem 1.5rem;
+  box-shadow: var(--card-shadow);
+  position: relative;
+  overflow: hidden;
+}
+.flow::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green-mid), var(--blue), var(--purple));
+}
+.flow-step { flex: 1; min-width: 110px; text-align: center; padding: 0.5rem; }
+.flow-num {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--green-light); color: var(--green);
+  font-size: 14px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 0.7rem;
+  transition: transform 0.3s, background 0.3s;
+}
+.flow-step:hover .flow-num {
+  transform: scale(1.15);
+  background: var(--green);
+  color: #fff;
+}
+.flow-label { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+.flow-arrow { font-size: 20px; color: #ccc; margin-top: 19px; flex-shrink: 0; }
+
+/* ── PANELS ── */
+.panels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.panel-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: var(--card-shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s ease;
+}
+.panel-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+}
+.panel-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+}
+.panel-card::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; right: -60px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  opacity: 0.04;
+}
+.panel-card.admin::before   { background: linear-gradient(90deg, var(--purple), #7c5cbf); }
+.panel-card.admin::after    { background: var(--purple); }
+.panel-card.delivery::before { background: linear-gradient(90deg, var(--amber), #e07b1a); }
+.panel-card.delivery::after  { background: var(--amber); }
+.panel-card.website::before  { background: linear-gradient(90deg, var(--green), var(--green-mid)); }
+.panel-card.website::after   { background: var(--green); }
+
+.panel-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  margin-bottom: 1.1rem;
+}
+.panel-card.admin    .panel-icon { background: var(--purple-light); }
+.panel-card.delivery .panel-icon { background: var(--amber-light);  }
+.panel-card.website  .panel-icon { background: var(--green-light);  }
+
+.panel-title { font-size: 15px; font-weight: 600; margin-bottom: 0.4rem; }
+.panel-desc  { font-size: 13px; color: var(--ink-3); margin-bottom: 1.2rem; line-height: 1.65; }
+
+.sub-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 600;
+  margin: 1.1rem 0 0.5rem;
+}
+.panel-card.admin    .sub-label { color: var(--purple); }
+.panel-card.delivery .sub-label { color: var(--amber);  }
+.panel-card.website  .sub-label { color: var(--green);  }
+
+.feat-list { list-style: none; padding: 0; margin: 0; }
+.feat-list li {
+  font-size: 13px; color: var(--ink-2);
+  padding: 4px 0;
+  display: flex; align-items: flex-start; gap: 9px;
+  line-height: 1.5;
+}
+.feat-list li::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+.panel-card.admin    .feat-list li::before { background: var(--purple); }
+.panel-card.delivery .feat-list li::before { background: var(--amber);  }
+.panel-card.website  .feat-list li::before { background: var(--green);  }
+
+/* ── FEATURES ── */
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.1rem; }
+.feat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s cubic-bezier(.22,.68,0,1.2), box-shadow 0.3s;
+  cursor: default;
+}
+.feat-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.09);
+}
+.feat-card-icon { font-size: 22px; margin-bottom: 0.7rem; }
+.feat-card-title { font-size: 13.5px; font-weight: 600; margin-bottom: 0.4rem; }
+.feat-card-body  { font-size: 12.5px; color: var(--ink-3); line-height: 1.65; }
+
+/* ── TECH ── */
+.tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.tech-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem 1.3rem;
+  display: flex; align-items: flex-start; gap: 1rem;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s;
+}
+.tech-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+.tech-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.tech-name { font-size: 13.5px; font-weight: 600; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+.core-badge {
+  font-size: 10px; background: var(--green-light); color: var(--green);
+  padding: 2px 8px; border-radius: 99px; font-weight: 600;
+}
+.tech-role { font-size: 12px; color: var(--ink-3); line-height: 1.55; }
+
+/* ── STATS STRIP ── */
+.stats-strip {
+  background: var(--ink);
+  padding: 3rem 2rem;
+  color: #fff;
+  border-bottom: none !important;
+}
+.stats-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 2rem;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: #7de8b0;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.stat-label { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+/* ── PRICING ── */
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; }
+.pricing-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2.25rem;
+  box-shadow: var(--card-shadow);
+  position: relative;
+  transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s;
+}
+.pricing-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 44px rgba(0,0,0,0.1);
+}
+.pricing-card.featured {
+  border: 2px solid var(--green);
+  background: linear-gradient(160deg, #fff 60%, #f0faf5 100%);
+}
+.featured-badge {
+  position: absolute;
+  top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--green);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 16px;
+  border-radius: 99px;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+.pricing-title {
+  font-size: 12px; font-weight: 600; color: var(--ink-3);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem;
+}
+.pricing-amount {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem; font-weight: 600;
+  line-height: 1.05; margin-bottom: 0.3rem;
+}
+.pricing-period { font-size: 13px; color: var(--ink-3); margin-bottom: 1.5rem; }
+.pricing-includes {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--ink-3); margin-bottom: 0.6rem;
+}
+.pricing-list { list-style: none; padding: 0; margin: 0; }
+.pricing-list li {
+  font-size: 13px; color: var(--ink-2);
+  padding: 5px 0;
+  display: flex; align-items: flex-start; gap: 9px;
+  line-height: 1.5;
+  border-bottom: 1px solid #f0ede6;
+}
+.pricing-list li:last-child { border-bottom: none; }
+.pricing-list li::before {
+  content: '✓';
+  font-size: 11px; color: var(--green);
+  font-weight: 700; flex-shrink: 0; margin-top: 2px;
+}
+.pricing-note {
+  margin-top: 1.25rem; padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--ink-3); line-height: 1.65;
+}
+
+/* ── CTA ── */
+.cta-section {
+  background: #0b1a13;
+  color: #fff;
+  padding: 6rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 50% 60% at 30% 50%, rgba(45,158,107,0.2) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 70% 50%, rgba(74,45,138,0.15) 0%, transparent 70%);
+}
+.cta-inner { position: relative; z-index: 2; }
+.cta-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 600; margin-bottom: 1rem;
+}
+.cta-section p {
+  color: rgba(255,255,255,0.5);
+  font-size: 16px; margin-bottom: 2.5rem;
+  max-width: 480px; margin-left: auto; margin-right: auto;
+}
+.cta-contacts { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.cta-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 99px;
+  padding: 10px 24px;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none; font-size: 14px;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+.cta-link:hover {
+  background: rgba(45,158,107,0.25);
+  border-color: rgba(45,158,107,0.5);
+  transform: translateY(-2px);
+}
+
+/* ── FLOATING DOTS ── */
+.dots-bg {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(125,232,176,0.15);
+  animation: floatDot linear infinite;
+}
+
+@keyframes floatDot {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-800px) rotate(720deg); opacity: 0; }
+}
+
+/* ── COUNTER ANIMATION ── */
+.count-up { display: inline-block; }
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .flow-arrow { display: none; }
+  .flow-step { min-width: 45%; }
+  .parallax-banner { height: 150px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Deepak Agarwal</a>
+    <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#panels">What we're building</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#stack">Tech stack</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <!-- floating particles -->
+  <div class="dots-bg" id="dotsContainer"></div>
+
+  <div class="hero-inner">
+    <div class="hero-badge">Website proposal &nbsp;·&nbsp; June 2026</div>
+    <h1>An <em>online marketplace</em><br>built for self-help groups</h1>
+    <p>A purpose-built platform empowering Goa's SHGs to sell their handmade and locally-sourced products — fully managed by the MarcGlocal team.</p>
+    <div class="hero-meta">
+      <span class="hero-tag">Client: MarcGlocal</span>
+      <span class="hero-tag">Panaji, Goa</span>
+      <span class="hero-tag">Next.js · PostgreSQL · Razorpay</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="reveal">
+      <div class="stat-num"><span class="count-up" data-target="3">0</span></div>
+      <div class="stat-label">Core deliverables</div>
+    </div>
+    <div class="reveal delay-1">
+      <div class="stat-num"><span class="count-up" data-target="25">0</span>+</div>
+      <div class="stat-label">Platform features</div>
+    </div>
+    <div class="reveal delay-2">
+      <div class="stat-num"><span class="count-up" data-target="6">0</span> mo</div>
+      <div class="stat-label">Free support included</div>
+    </div>
+    <div class="reveal delay-3">
+      <div class="stat-num">₹<span class="count-up" data-target="44">0</span>k</div>
+      <div class="stat-label">One-time development</div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <div class="reveal"><div class="section-eyebrow">Platform overview</div></div>
+    <div class="reveal delay-1"><h2 class="section-heading">How the platform works</h2></div>
+    <div class="reveal delay-2"><p class="section-sub">The MarcGlocal admin team handles everything on behalf of SHGs — onboarding groups, uploading products, and managing orders — while customers shop on the website and delivery personnel fulfill on the ground.</p></div>
+    <div class="reveal delay-3">
+      <div class="flow">
+        <div class="flow-step"><div class="flow-num">1</div><div class="flow-label">Admin registers SHG &amp; uploads products</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-num">2</div><div class="flow-label">Customer browses &amp; places order on the website</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-num">3</div><div class="flow-label">Admin confirms &amp; assigns to delivery boy</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-num">4</div><div class="flow-label">Delivery boy picks up &amp; delivers</div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><div class="flow-num">5</div><div class="flow-label">Payout tracked &amp; recorded for SHG</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX DIVIDER 1 -->
+<div class="parallax-banner">
+  <div class="parallax-bg" id="para1" style="background-image: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1400&auto=format&fit=crop&q=60');"></div>
+  <div class="overlay"></div>
+  <div class="banner-text reveal">
+    <div class="eyebrow">Built for Goa</div>
+    <h2>Three things — a website, an admin panel, and a delivery panel</h2>
+  </div>
+</div>
+
+<!-- PANELS -->
+<section id="panels">
+  <div class="container">
+    <div class="reveal"><div class="section-eyebrow">What we're building</div></div>
+    <div class="reveal delay-1"><h2 class="section-heading">The website + two management panels</h2></div>
+    <div class="reveal delay-2"><p class="section-sub">Customers shop on a clean public-facing website. Two backend panels — one for the admin team and one for delivery boys — handle everything behind the scenes.</p></div>
+
+    <div class="panels-grid">
+      <div class="panel-card admin reveal delay-1">
+        <div class="panel-icon">⚙</div>
+        <div class="panel-title">Admin panel</div>
+        <div class="panel-desc">Full control for the MarcGlocal team. Manage SHGs, product catalog, orders, deliveries, payouts, and all platform settings from one place.</div>
+        <div class="sub-label">SHG &amp; catalog management</div>
+        <ul class="feat-list">
+          <li>Register and manage SHG profiles &amp; stories</li>
+          <li>Add, edit, and delete products on behalf of SHGs</li>
+          <li>Upload product images and descriptions</li>
+          <li>Manage stock levels per SHG</li>
+          <li>Track SHG-wise earnings and generate payout statements</li>
+        </ul>
+        <div class="sub-label">Orders &amp; operations</div>
+        <ul class="feat-list">
+          <li>View and manage all incoming orders</li>
+          <li>Assign delivery personnel to orders</li>
+          <li>Handle returns, refunds, and disputes</li>
+          <li>Manage delivery zones and outside-Goa requests</li>
+        </ul>
+        <div class="sub-label">Platform settings</div>
+        <ul class="feat-list">
+          <li>Manage product categories</li>
+          <li>Manage e-vouchers and partner vendors</li>
+          <li>Set delivery charges by zone</li>
+          <li>Homepage banners and featured product slots</li>
+          <li>Revenue analytics and performance reports</li>
+          <li>Push notifications to customers</li>
+        </ul>
+      </div>
+
+      <div class="panel-card delivery reveal delay-2">
+        <div class="panel-icon">🛵</div>
+        <div class="panel-title">Delivery panel</div>
+        <div class="panel-desc">A simple mobile-first view for delivery boys — only what they need to complete their daily runs, nothing more.</div>
+        <ul class="feat-list" style="margin-top:0.25rem;">
+          <li>View all assigned deliveries for the day</li>
+          <li>Pickup location and product details</li>
+          <li>Customer drop address and contact number</li>
+          <li>Update delivery status in real-time</li>
+          <li>Mark orders as delivered or failed</li>
+          <li>Collect and confirm cash on delivery</li>
+          <li>One-tap Google Maps navigation</li>
+          <li>Upload proof of delivery photo</li>
+          <li>View daily earnings summary</li>
+        </ul>
+      </div>
+
+      <div class="panel-card website reveal delay-3">
+        <div class="panel-icon">🌐</div>
+        <div class="panel-title">The website (customer-facing)</div>
+        <div class="panel-desc">A clean, fast public storefront where customers discover SHG products, place orders, and track deliveries — with the story of each group front and centre.</div>
+        <div class="sub-label">Shopping experience</div>
+        <ul class="feat-list">
+          <li>Browse by category or by SHG</li>
+          <li>Search and filter products</li>
+          <li>Cart and wishlist</li>
+          <li>Multiple saved delivery addresses</li>
+          <li>Razorpay / UPI / Cash on delivery</li>
+          <li>Reorder past purchases</li>
+          <li>Rate and review products</li>
+          <li>E-voucher redemption</li>
+        </ul>
+        <div class="sub-label">Trust &amp; engagement</div>
+        <ul class="feat-list">
+          <li>SHG story page for each group</li>
+          <li>Real-time order tracking</li>
+          <li>WhatsApp order confirmation &amp; updates</li>
+          <li>Mobile-responsive design</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX DIVIDER 2 -->
+<div class="parallax-banner">
+  <div class="parallax-bg" id="para2" style="background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&auto=format&fit=crop&q=60');"></div>
+  <div class="overlay"></div>
+  <div class="banner-text reveal">
+    <div class="eyebrow">Key features</div>
+    <h2>Every feature chosen for Goa's SHG marketplace</h2>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="reveal"><div class="section-eyebrow">Key features</div></div>
+    <div class="reveal delay-1"><h2 class="section-heading">Built for the Goan SHG context</h2></div>
+    <div class="reveal delay-2"><p class="section-sub">Every feature is chosen with the local market, the SHG model, and MarcGlocal's existing setup in mind.</p></div>
+    <div class="features-grid">
+      <div class="feat-card reveal delay-1">
+        <div class="feat-card-icon">📍</div>
+        <div class="feat-card-title">Zone-based delivery</div>
+        <div class="feat-card-body">Delivery eligibility by pin-code. Outside-Goa orders are flagged for manual call-based handling — just like today.</div>
+      </div>
+      <div class="feat-card reveal delay-2">
+        <div class="feat-card-icon">🎟</div>
+        <div class="feat-card-title">E-voucher system</div>
+        <div class="feat-card-body">Carry forward the existing MarcGlocal e-voucher feature for partner vendors like Marcou Artifacts.</div>
+      </div>
+      <div class="feat-card reveal delay-3">
+        <div class="feat-card-icon">💬</div>
+        <div class="feat-card-title">WhatsApp notifications</div>
+        <div class="feat-card-body">Automated order confirmations and live delivery updates sent to customers via WhatsApp.</div>
+      </div>
+      <div class="feat-card reveal delay-1">
+        <div class="feat-card-icon">₹</div>
+        <div class="feat-card-title">SHG payout tracking</div>
+        <div class="feat-card-body">Per-SHG earnings tracked in admin. Download payout statements anytime with a full sales breakdown.</div>
+      </div>
+      <div class="feat-card reveal delay-2">
+        <div class="feat-card-icon">♥</div>
+        <div class="feat-card-title">SHG story pages</div>
+        <div class="feat-card-body">Each group gets a profile page with their story and products — building trust and connection with buyers.</div>
+      </div>
+      <div class="feat-card reveal delay-3">
+        <div class="feat-card-icon">📊</div>
+        <div class="feat-card-title">Analytics</div>
+        <div class="feat-card-body">Revenue trends, top products, delivery performance, and SHG-wise sales breakdowns for the admin team.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX DIVIDER 3 -->
+<div class="parallax-banner">
+  <div class="parallax-bg" id="para3" style="background-image: url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1400&auto=format&fit=crop&q=60');"></div>
+  <div class="overlay"></div>
+  <div class="banner-text reveal">
+    <div class="eyebrow">Tech stack</div>
+    <h2>Modern, scalable, and India-first</h2>
+  </div>
+</div>
+
+<!-- TECH STACK -->
+<section id="stack">
+  <div class="container">
+    <div class="reveal"><div class="section-eyebrow">Tech stack</div></div>
+    <div class="reveal delay-1"><h2 class="section-heading">Recommended technologies</h2></div>
+    <div class="reveal delay-2"><p class="section-sub">A modern, scalable stack chosen for performance, long-term maintainability, and India-first payment support.</p></div>
+    <div class="tech-grid">
+      <div class="tech-card reveal delay-1">
+        <div class="tech-dot" style="background:#1a6b4a;"></div>
+        <div><div class="tech-name">Next.js 14 <span class="core-badge">core</span></div><div class="tech-role">Frontend + API routes. Server-side rendering for fast, SEO-ready product pages.</div></div>
+      </div>
+      <div class="tech-card reveal delay-2">
+        <div class="tech-dot" style="background:#0f766e;"></div>
+        <div><div class="tech-name">Tailwind CSS</div><div class="tech-role">Utility-first styling. Fast to build, consistent, easy for any developer to maintain.</div></div>
+      </div>
+      <div class="tech-card reveal delay-3">
+        <div class="tech-dot" style="background:#336791;"></div>
+        <div><div class="tech-name">PostgreSQL</div><div class="tech-role">Primary relational database. Handles multi-SHG, orders, and products reliably.</div></div>
+      </div>
+      <div class="tech-card reveal delay-4">
+        <div class="tech-dot" style="background:#5a67d8;"></div>
+        <div><div class="tech-name">Prisma ORM</div><div class="tech-role">Type-safe database access and easy schema migrations.</div></div>
+      </div>
+      <div class="tech-card reveal delay-1">
+        <div class="tech-dot" style="background:#4a2d8a;"></div>
+        <div><div class="tech-name">NextAuth.js</div><div class="tech-role">Role-based auth — separate access for Admin and Delivery Boy roles.</div></div>
+      </div>
+      <div class="tech-card reveal delay-2">
+        <div class="tech-dot" style="background:#0077aa;"></div>
+        <div><div class="tech-name">Razorpay</div><div class="tech-role">India-first payments — UPI, cards, net banking, wallets, and COD.</div></div>
+      </div>
+      <div class="tech-card reveal delay-3">
+        <div class="tech-dot" style="background:#3448c5;"></div>
+        <div><div class="tech-name">Cloudinary</div><div class="tech-role">Product image hosting with auto-optimisation and CDN delivery.</div></div>
+      </div>
+      <div class="tech-card reveal delay-4">
+        <div class="tech-dot" style="background:#111;"></div>
+        <div><div class="tech-name">Vercel</div><div class="tech-role">Seamless Next.js hosting. Zero-config deploys, auto-scaling, global CDN.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background: linear-gradient(180deg, var(--bg) 0%, #edf7f2 100%);">
+  <div class="container">
+    <div class="reveal"><div class="section-eyebrow">Pricing</div></div>
+    <div class="reveal delay-1"><h2 class="section-heading">Simple, transparent pricing</h2></div>
+    <div class="reveal delay-2"><p class="section-sub">One-time development cost with ongoing support tailored to how MarcGlocal operates.</p></div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card featured reveal delay-1">
+        <div class="featured-badge">Development package</div>
+        <div class="pricing-title">One-time cost</div>
+        <div class="pricing-amount">₹44,000</div>
+        <div class="pricing-period">Full website + 6 months free support included</div>
+        <div class="pricing-includes">Includes</div>
+        <ul class="pricing-list">
+          <li>Complete website design &amp; development</li>
+          <li>Admin panel — SHG, catalog, orders, analytics</li>
+          <li>Delivery panel — mobile-friendly</li>
+          <li>Razorpay / UPI / COD payment integration</li>
+          <li>WhatsApp notification integration</li>
+          <li>E-voucher system</li>
+          <li>Zone-based delivery management</li>
+          <li>Hosting setup on Vercel</li>
+          <li>6 months free support &amp; bug fixes</li>
+        </ul>
+      </div>
+
+      <div class="pricing-card reveal delay-2">
+        <div class="pricing-title">Monthly retainer</div>
+        <div class="pricing-amount">₹2,000</div>
+        <div class="pricing-period">per month, after 6-month free support period</div>
+        <div class="pricing-includes">Covers</div>
+        <ul class="pricing-list">
+          <li>Adding new SHGs and vendor profiles</li>
+          <li>Product additions, edits, and removals</li>
+          <li>Category and banner updates</li>
+          <li>Minor feature changes and tweaks</li>
+          <li>Ongoing technical support</li>
+        </ul>
+        <div class="pricing-note">This retainer is optional — if MarcGlocal prefers to handle product and vendor updates internally, the admin panel is fully built for self-management.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="dots-bg" id="ctaDots"></div>
+  <div class="cta-inner container">
+    <div class="reveal"><h2>Ready to move forward?</h2></div>
+    <div class="reveal delay-1"><p>Next step: wireframes and a phased project timeline.<br>Let's build something the SHGs of Goa are proud to be part of.</p></div>
+    <div class="reveal delay-2 cta-contacts">
+      <a href="mailto:deepakagarwalsrc@gmail.com" class="cta-link">✉ deepakagarwalsrc@gmail.com</a>
+      <a href="tel:+919921880362" class="cta-link">✆ +91 9921880362</a>
+    </div>
+  </div>
+</section>
+
+<script>
+// ── NAV scroll class ──
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Scroll reveal ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// ── Parallax on scroll ──
+const parallaxEls = [
+  document.getElementById('para1'),
+  document.getElementById('para2'),
+  document.getElementById('para3'),
+];
+
+function updateParallax() {
+  parallaxEls.forEach(el => {
+    if (!el) return;
+    const rect = el.parentElement.getBoundingClientRect();
+    const offset = rect.top * 0.3;
+    el.style.transform = `translateY(${offset}px)`;
+  });
+}
+window.addEventListener('scroll', updateParallax, { passive: true });
+updateParallax();
+
+// ── Floating particles ──
+function createDots(containerId, count) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot';
+    const size = Math.random() * 6 + 3;
+    dot.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${Math.random() * 100}%;
+      bottom: -20px;
+      animation-duration: ${Math.random() * 12 + 8}s;
+      animation-delay: ${Math.random() * 10}s;
+    `;
+    container.appendChild(dot);
+  }
+}
+createDots('dotsContainer', 20);
+createDots('ctaDots', 14);
+
+// ── Count-up animation ──
+function animateCount(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 1400;
+  const start = performance.now();
+  function step(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(ease * target);
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target;
+  }
+  requestAnimationFrame(step);
+}
+
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.count-up').forEach(animateCount);
+      countObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.stats-inner > div').forEach(el => countObserver.observe(el));
+</script>
+</body>
+</html>
